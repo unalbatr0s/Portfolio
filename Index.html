@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio de Jorge González</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/magnific-popup.min.css">
+
+<style>
+
+
+	* {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		font-family: 'Libre Franklin', sans-serif;
+		background: #f3f1ec;
+		color: #0a0a0a;
+		line-height: 1.6;
+		padding-bottom: 64px; 
+	}
+
+	
+	img {
+		max-width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	section {
+		padding: 80px 20px;
+	}
+
+	.contenedor {
+		width: 100%;
+		max-width: 1100px;
+		margin: 0 auto;
+	}
+
+	h2 {
+		font-family: 'Anton', sans-serif;
+		font-weight: normal;
+		font-size: 2.8rem;
+		line-height: 1;
+		margin-bottom: 28px;
+	}
+
+	/* LÍNEA ROJAA */
+	h2::after {
+		content: "";
+		display: block;
+		width: 56px;
+		height: 4px;
+		background: #a3121b;
+		margin-top: 14px;
+	}
+
+	.intro {
+		color: #4d4a43;
+		max-width: 60ch;
+		margin-bottom: 36px;
+	}
+
+
+	/* MENÚ FIJO */
+
+	.menu {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 64px;
+		z-index: 50;
+		background: #0a0a0a;
+		border-top: 3px solid #a3121b;
+		display: flex;
+		align-items: center;
+	}
+
+	.menu .logo {
+		display: none;
+
+	}
+
+	.menu .logo img {
+		height: 60px;
+		width: auto;
+	}
+
+	.menu ul {
+		list-style: none;
+		display: flex;
+		width: 100%;
+		justify-content: space-around;
+	}
+
+	.menu a {
+		display: block;
+		padding: 10px 8px;
+		color: #c9c5ba;
+		text-decoration: none;
+		font-family: 'Anton', sans-serif;
+		font-size: .95rem;
+		letter-spacing: 1px;
+	}
+
+	.menu a.activo {
+		background: #a3121b;
+		color: #f7f5f0;
+	}
+
+
+	/* INICIO */
+
+	#inicio {
+		background: #0a0a0a;
+		color: #f7f5f0;
+		min-height: calc(100vh - 64px);
+		display: flex;
+		align-items: center;
+	}
+
+	.portada {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 40px;
+	}
+
+	.portada > div {
+		flex: 0 0 100%;
+	}
+
+	.portada h1 {
+		font-family: 'Anton', sans-serif;
+		font-weight: normal;
+		text-transform: uppercase;
+		font-size: 4rem;
+		line-height: 1;
+	}
+
+	.portada h1 span {
+		display: block;
+		color: #a3121b;
+	}
+
+	.portada p {
+		color: #c9c5ba;
+		max-width: 44ch;
+		margin: 24px 0 32px;
+		font-size: 1.1rem;
+	}
+
+	.boton {
+		display: inline-block;
+		background: #a3121b;
+		color: #f7f5f0;
+		text-decoration: none;
+		font-family: 'Anton', sans-serif;
+		font-size: 1.1rem;
+		letter-spacing: 1px;
+		padding: 12px 26px;
+		border: 3px solid #f7f5f0;
+		box-shadow: 5px 5px 0 #f7f5f0;
+		transition: transform .15s, box-shadow .15s;
+	}
+
+	.boton:hover {
+		transform: translate(3px, 3px);
+		box-shadow: 2px 2px 0 #f7f5f0;
+	}
+
+	.boton.oscuro {
+		background: #0a0a0a;
+		margin-left: 8px;
+	}
+
+	.foto-perfil {
+		width: 280px;
+		border: 3px solid #f7f5f0;
+		filter: grayscale(1);
+	}
+
+
+	/* SOBRE MÍ + HABILIDADES */
+
+	.presentacion {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 48px;
+	}
+
+	.presentacion > div {
+		flex: 0 0 100%;
+	}
+
+	.habilidad {
+		margin-bottom: 22px;
+	}
+
+	.habilidad div {
+		display: flex;
+		justify-content: space-between;
+		font-weight: bold;
+		margin-bottom: 8px;
+	}
+
+	.barra {
+		height: 8px;
+		background: #c9c5ba;
+	}
+
+	.barra i {
+		display: block;
+		height: 100%;
+		background: #0a0a0a;
+	}
+
+	.etiquetas {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.etiquetas li {
+		list-style: none;
+		border: 2px solid #0a0a0a;
+		padding: 4px 14px;
+		font-size: .95rem;
+	}
+
+
+	/* GALERÍA  */
+
+	#proyectos {
+		background: #0a0a0a;
+		color: #f7f5f0;
+	}
+
+	#proyectos .intro {
+		color: #c9c5ba;
+	}
+
+	.galeria {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 20px;
+	}
+
+	.galeria a {
+		position: relative;
+		display: block;
+		flex: 0 0 100%;
+		border: 3px solid #f7f5f0;
+	}
+
+	.galeria img {
+		width: 100%;
+		height: 280px;
+		object-fit: cover;
+		object-position: center top;
+		filter: grayscale(1);
+	}
+
+	.galeria a:hover img {
+		filter: none; /* RECUPERA EL COLOR AL PASAR EL RATÓN */
+	}
+
+	.galeria span {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		padding: 6px 16px;
+		background: #f7f5f0;
+		color: #0a0a0a;
+		font-family: 'Anton', sans-serif;
+		letter-spacing: 1px;
+	}
+
+
+	/*  MULTIMEDIA */
+
+	.videos {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 32px;
+	}
+
+	.videos > div {
+		flex: 0 0 100%;
+	}
+
+	.videos h3 {
+		font-family: 'Anton', sans-serif;
+		font-weight: normal;
+		font-size: 1.6rem;
+		margin-bottom: 12px;
+	}
+
+	.video {
+		position: relative;
+		padding-top: 56.25%; 
+		background: #0a0a0a;
+	}
+
+	.video iframe,
+	.video video {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	.video video {
+		object-fit: contain;
+		background: #0a0a0a;
+	}
+
+
+	/* FOOTER */
+
+	footer {
+		background: #0a0a0a;
+		color: #f7f5f0;
+		padding: 80px 20px 40px;
+		min-height: calc(100vh - 64px);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		border-top: 6px solid #a3121b;
+	}
+
+	.contacto {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 48px;
+	}
+
+	.contacto > div {
+		flex: 0 0 100%;
+	}
+
+	.contacto .intro {
+		font-family: 'Anton', sans-serif;
+		font-size: 1.6rem;
+		line-height: 1.3;
+		letter-spacing: 1px;
+		border-left: 4px solid #a3121b;
+		padding-left: 16px;
+	}
+
+	.contacto ul {
+		list-style: none;
+	}
+
+	.contacto li {
+		padding: 14px 0;
+		border-bottom: 1px solid #2b2b2b;
+	}
+
+	.contacto li:first-child {
+		border-top: 1px solid #2b2b2b;
+	}
+
+	.contacto a {
+		text-decoration: none;
+		border-bottom: 3px solid #a3121b;
+	}
+
+	.contacto a:hover {
+		background: #a3121b;
+	}
+
+
+	.contacto > div:last-child ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 20px;
+	}
+
+	.contacto > div:last-child li {
+		padding: 0;
+		border: 0;
+	}
+
+	.contacto > div:last-child a {
+		display: inline-block;
+		padding: 10px 22px;
+		border: 3px solid #f7f5f0;
+		box-shadow: 5px 5px 0 #a3121b;
+		font-family: 'Anton', sans-serif;
+		letter-spacing: 1px;
+		transition: transform .15s, box-shadow .15s;
+	}
+
+	.contacto > div:last-child a:hover {
+		transform: translate(3px, 3px);
+		box-shadow: 2px 2px 0 #a3121b;
+	}
+
+	.derechos {
+		margin-top: 64px;
+		padding-top: 24px;
+		border-top: 1px solid #2b2b2b;
+		color: #8a867b;
+		font-size: .9rem;
+	}
+
+
+	/*  TABLET (768px)  */
+
+	@media (min-width: 768px) {
+
+		html {
+			scroll-padding-top: 64px;
+		}
+
+		body {
+			padding-bottom: 0;
+			padding-top: 64px;
+		}
+
+		/* MENÚ */
+		.menu {
+			top: 0;
+			bottom: auto;
+			padding: 0 32px;
+			justify-content: space-between;
+			border-top: 0;
+			border-bottom: 3px solid #a3121b;
+		}
+
+		.menu .logo {
+			display: block;
+		}
+
+		.menu ul {
+			width: auto;
+		}
+
+		.menu a {
+			font-size: 1.05rem;
+			padding: 8px 16px;
+		}
+
+		section {
+			padding: 110px 32px;
+		}
+
+		footer {
+			padding: 110px 32px 40px;
+		}
+
+		h2 {
+			font-size: 3.6rem;
+		}
+
+		.portada h1 {
+			font-size: 5.5rem;
+		}
+
+		.portada > div {
+			flex: 1;
+		}
+
+		.foto-perfil {
+			width: 320px;
+		}
+
+		.presentacion > div,
+		.contacto > div {
+			flex: 1;
+		}
+
+		.galeria a {
+			flex: 0 0 calc((100% - 20px) / 2);
+		}
+
+		.galeria img {
+			height: 300px;
+		}
+
+		.videos > div {
+			flex: 0 0 calc((100% - 32px) / 2);
+		}
+	}
+
+
+	/* ESCRITORIO (1200px) */
+
+	@media (min-width: 1200px) {
+
+		.portada h1 {
+			font-size: 9rem;
+		}
+
+		.foto-perfil {
+			width: 400px;
+		}
+
+		.galeria {
+			gap: 28px;
+		}
+
+		.galeria a {
+			flex: 0 0 calc((100% - 56px) / 3);
+		}
+
+		.galeria img {
+			height: 340px;
+		}
+	}
+
+</style>
+</head>
+
+<body>
+
+
+	<nav class="menu">
+		<a class="logo" href="#inicio"><img src="Fotos/logo sin fondo.png" alt="Logo de Jorge González"></a>
+		<ul>
+			<li><a href="#inicio" class="activo">Inicio</a></li>
+			<li><a href="#sobre-mi">Sobre mí</a></li>
+			<li><a href="#proyectos">Proyectos</a></li>
+			<li><a href="#multimedia">Multimedia</a></li>
+			<li><a href="#contacto">Contacto</a></li>
+		</ul>
+	</nav>
+	<section id="inicio">
+		<div class="contenedor portada">
+			<div>
+				<h1>JORGE <span>GONZÁLEZ</span></h1>
+				<p> ¡Soy Jorge y este es mi portfolio! ;P </p>
+				<a class="boton" href="#proyectos">Mis proyectos</a>
+				<a class="boton oscuro" href="#contacto">Contacto</a>
+			</div>
+			<img class="foto-perfil" src="Fotos/Gorge Portfolio.png" width="600" height="600" alt="Foto de perfil (canva)">
+		</div>
+	</section>
+	<section id="sobre-mi">
+		<div class="contenedor presentacion">
+			<div>
+				<h2>Sobre mí</h2>
+				<p class="intro">Estudiante de animación y amante del arte. Me inclino más hacia el 2D: la ilustración, el diseño... y, también, al montaje: edición de vídeo, sonido... He trabajado con Blender, Clip Studio Paint y PaintTool SAI 2. Además, manejo herramientas como Adobe After Effects, Photoshop y Premiere. </p>
+				<ul class="etiquetas">
+					<li>Premiere</li><li>Adobe After Effects</li><li>Photoshop</li>
+					<li>Ilustración 2D</li><li>Blender</li><li>Clip Studio Paint</li><li>PaintTool SAI 2</li>
+				</ul>
+			</div>
+			<div>
+				<h2>Habilidades</h2>
+				<div class="habilidad"><div><span>Photoshop</span><span>75%</span></div><div class="barra"><i style="width:75%"></i></div></div>
+				<div class="habilidad"><div><span>Clip Studio Paint</span><span>85%</span></div><div class="barra"><i style="width:85%"></i></div></div>
+				<div class="habilidad"><div><span>Premiere</span><span>80%</span></div><div class="barra"><i style="width:80%"></i></div></div>
+				<div class="habilidad"><div><span>Adobe After Effects</span><span>65%</span></div><div class="barra"><i style="width:65%"></i></div></div>
+				<div class="habilidad"><div><span>Blender</span><span>60%</span></div><div class="barra"><i style="width:60%"></i></div></div>
+			</div>
+		</div>
+	</section>
+	<section id="proyectos">
+		<div class="contenedor">
+			<h2>Proyectos</h2>
+			<p class="intro"> ¡Estos son algunos proyectos que he realizado!</p>
+			<div class="galeria">
+				<a href="Fotos/Berserk PS.png" title="Proyecto 1">
+					<img loading="lazy" src="Fotos/Berserk PS.png" alt="Proyecto 1"><span>Proyecto 1</span></a>
+				<a href="Fotos/Gman and Alyx.png" title="Proyecto 2">
+					<img loading="lazy" src="Fotos/Gman and Alyx.png" alt="Proyecto 2"><span>Proyecto 2</span></a>
+				<a href="Fotos/Guts.png" title="Proyecto 3">
+					<img loading="lazy" src="Fotos/Guts.png" alt="Proyecto 3"><span>Proyecto 3</span></a>
+				<a href="Fotos/Link.png" title="Proyecto 4">
+					<img loading="lazy" src="Fotos/Link.png" alt="Proyecto 4"><span>Proyecto 4</span></a>
+				<a href="Fotos/Completo.png" title="Proyecto 5">
+					<img loading="lazy" src="Fotos/Completo.png" alt="Proyecto 5"><span>Proyecto 5</span></a>
+				<a href="Fotos/Barman.png" title="Proyecto 6">
+					<img loading="lazy" src="Fotos/Barman.png" alt="Proyecto 6"><span>Proyecto 6</span></a>
+				<a href="Fotos/Coquito.png" title="Proyecto 7">
+					<img loading="lazy" src="Fotos/Coquito.png" alt="Proyecto 7"><span>Proyecto 7</span></a>
+				<a href="Fotos/Freyita.png" title="Proyecto 8">
+					<img loading="lazy" src="Fotos/Freyita.png" alt="Proyecto 8"><span>Proyecto 8</span></a>
+				<a href="Fotos/Neito.png" title="Proyecto 9">
+					<img loading="lazy" src="Fotos/Neito.png" alt="Proyecto 9"><span>Proyecto 9</span></a>
+			</div>
+		</div>
+	</section>
+	<section id="multimedia">
+		<div class="contenedor">
+			<h2>Multimedia</h2>
+			<p class="intro"> Piezas creadas por mí: </p>
+			<div class="videos">
+				<div>
+					<h3>Vídeo 1</h3>
+					<div class="video">
+						<iframe width="560" height="315" src="https://www.youtube.com/embed/5CTPGfYVfJk?si=6irjFwLpl1AY3q2a" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+					</div>
+				</div>
+				<div>
+					<h3>Vídeo 2</h3>
+					<div class="video">
+						<iframe width="560" height="315" src="https://www.youtube.com/embed/qm-aSUluuLM?si=bayfGNWk6gVLz-fR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+					</div>
+				</div>
+				<div>
+					<h3>Vídeo 3</h3>
+					<div class="video">
+						<iframe width="560" height="315" src="https://www.youtube.com/embed/3V699i9HYS0?si=aHt9jtPMmALNJWV7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+					</div>
+				</div>
+				<div>
+					<h3>Vídeo 4</h3>
+					<div class="video">
+						<!-- He utilizado esta etiqueta porque el vídeo que quería añadir es un gif y daba error al subirlo a Youtube -->
+						<video controls preload="metadata">
+							<source src="Videos/video_audio.mp4" type="video/mp4">
+						</video>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<footer id="contacto">
+		<div class="contenedor contacto">
+			<div>
+				<h2>Contacto</h2>
+				<p class="intro" style="color:#c9c5ba">"La grandeza nace de pequeños comienzos"</p>
+				<ul>
+					<li>Email: <a href="correo">albatr0x0s@gmail.com</a></li>
+					<li>Teléfono: <a href="tlf">+34 658 328 313</a></li>
+					<li>Ubicación: Alcalá de Guadaíra, Sevilla. </li>
+				</ul>
+			</div>
+			<div>
+				<h2>Redes</h2>
+				<ul>
+					<li><a href="https://es.pinterest.com/albatr0x0s/" target="_blank">Pinterest</a></li>
+					<li><a href="https://x.com/UnAlbatros" target="_blank">X</a></li>
+					<li><a href="https://www.instagram.com/unalbatr0s/" target="_blank">Instagram</a></li>
+					<li><a href="https://www.youtube.com/@UnAlbatr0s-j0n" target="_blank">YouTube</a></li>
+				</ul>
+			</div>
+		</div>
+		<p class="contenedor derechos">Jorge González López, 2026</p>
+	</footer>
+
+	<!--IMPORTANTE JQUERY -->
+	<script src="js/jquery.min.js"></script>
+	<script src="js/jquery.magnific-popup.min.js"></script>
+	<script>
+		$(function () {
+
+			$('.galeria').magnificPopup({
+				delegate: 'a',
+				type: 'image',
+				gallery: { enabled: true }
+			});
+
+			
+			var enlaces = $('.menu ul a');
+
+			$(window).on('scroll', function () {
+				var pos = $(window).scrollTop() + $(window).height() / 3;
+
+				$('section, footer').each(function () {
+					if (pos >= $(this).offset().top) {
+						enlaces.removeClass('activo');
+						enlaces.filter('[href="#' + this.id + '"]').addClass('activo');
+					}
+				});
+			});
+
+		});
+	</script>
+
+</body>
+</html>
